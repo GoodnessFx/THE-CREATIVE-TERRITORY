@@ -1,0 +1,69 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #050505;
+  --color-bone: #f4f1ea;
+  --color-violet: #8b6cff;
+  --font-sans: Inter, Arial, sans-serif;
+  --font-display: Anton, Impact, 'Arial Narrow', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+@keyframes breathe {
+  from { scale: 1 }
+  to { scale: 1.02 }
+}
+
+@keyframes rec {
+  0%, 100% { opacity: 1 }
+  50% { opacity: .35 }
+}
+
+@keyframes iris-in {
+  from { clip-path: circle(0% at 94% 5%) }
+  to { clip-path: circle(150% at 94% 5%) }
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(8px) }
+  to { opacity: 1; transform: translateY(0) }
+}
+
+@keyframes clap {
+  0% { transform: rotate(-5deg); transform-origin: bottom left }
+  60%, 100% { transform: rotate(0deg); transform-origin: bottom left }
+}
+
+@keyframes shutter {
+  0%, 40% { transform: scaleY(1) }
+  100% { transform: scaleY(0) }
+}
+
+@layer base {
+  html {
+    background: #f4f1ea;
+    color-scheme: light;
+    scrollbar-gutter: stable;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  button { cursor: pointer }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

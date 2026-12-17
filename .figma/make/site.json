@@ -1,0 +1,10 @@
+{
+  "description": "A cinematic portfolio and booking experience for Lagos photo and video studio The Creative Territory, showcasing its films, services, and creative work.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
