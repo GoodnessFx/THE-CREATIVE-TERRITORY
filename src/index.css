@@ -40,13 +40,23 @@
   100% { transform: scaleY(0) }
 }
 
+@keyframes eq {
+  0%, 100% { transform: scaleY(.35) }
+  50% { transform: scaleY(1) }
+}
+
 @layer base {
   html {
     background: #f4f1ea;
     color-scheme: light;
+    overflow-x: clip;
     scrollbar-gutter: stable;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: clip;
   }
 
   :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {

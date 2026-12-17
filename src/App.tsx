@@ -8,6 +8,7 @@ import { opening, type Frame } from './content/opening'
 import wordmark from './content/wordmark.svg?raw'
 import { createBrowserRouter, Link, RouterProvider, useLocation } from 'react-router'
 import { Scenes } from './Scenes'
+import { SoundControl } from './StudioUI'
 import { Admin, ClientGallery, Missing, Project } from './Workflow'
 import { chapters, projects } from './content/studio'
 
@@ -370,12 +371,12 @@ function Home() {
               </div>
             </div>
             <div data-chrome data-stage-details style={intro ? { opacity: 0 } : undefined} className="absolute inset-x-5 bottom-0 grid h-23 grid-cols-[auto_1fr_auto] items-center gap-2 border-t border-ink/20 sm:inset-x-10 sm:h-26 sm:grid-cols-[1fr_auto_1fr] lg:inset-x-13">
-              <span className={`flex items-center gap-2.5 text-[#514c54] ${mono}`}><span className="size-1.5 rounded-full bg-[#c42923]" />REC<span className="hidden sm:inline"> / 01</span></span>
-              <button ref={start} tabIndex={parked ? -1 : 0} onClick={() => scrollTo(true)} className={`group relative z-1 flex min-h-11 items-center gap-2 justify-self-center px-1 text-left active:scale-97 sm:gap-3 ${mono}`}>
+              <span className={`flex items-center gap-2 text-[#514c54] font-mono text-xs uppercase tracking-[0.12em] sm:gap-2.5 sm:text-sm sm:tracking-[0.13em]`}><span className="size-1.5 rounded-full bg-[#c42923]" />REC<span className="hidden sm:inline"> / 01</span></span>
+              <button ref={start} tabIndex={parked ? -1 : 0} onClick={() => scrollTo(true)} className={`group relative z-1 flex min-h-11 items-center gap-2 justify-self-center px-1 text-left font-mono text-xs uppercase tracking-[0.12em] active:scale-97 sm:gap-3 sm:text-sm sm:tracking-[0.13em]`}>
                 <span className="grid size-9 shrink-0 place-items-center rounded-full bg-violet text-ink transition-colors group-hover:bg-ink group-hover:text-white sm:size-11"><Arrow /></span>
                 <span>{opening.enter}</span>
               </button>
-              <span className={`justify-self-end text-right tabular-nums text-[#514c54] ${mono}`}><span className="hidden sm:inline">00:</span>00:00:00</span>
+              <span className={`justify-self-end text-right tabular-nums text-[#514c54] font-mono text-xs uppercase tracking-[0.12em] sm:text-sm sm:tracking-[0.13em]`}><span className="hidden sm:inline">00:</span>00:00:00</span>
             </div>
           </div>
         </section>
@@ -389,7 +390,7 @@ function Home() {
           <div className="my-auto grid gap-12 py-9 lg:grid-cols-[1fr_.75fr]">
             <div><p id="menu-heading" className={`mb-5 text-[#5134b6] ${mono}`}>{opening.index}</p>
               {chapters.map(([id, label], i) => <a key={id} href={`#${id}`} onFocus={() => setMenuImage(i)} onMouseEnter={() => setMenuImage(i)} onClick={() => menu.current?.close()} className="flex min-h-12 items-center gap-4 border-b border-ink/20 py-2 font-display text-[clamp(1.8rem,4.2vw,4rem)] uppercase leading-none hover:text-[#5134b6]"><span className={`text-[#5134b6] ${mono}`}>{String(i + 1).padStart(2, '0')}</span>{label}</a>)}
-              <div className={`mt-5 flex flex-wrap gap-x-5 ${mono}`}><button className="min-h-11 underline" onClick={replay}>{opening.replay}</button><Link className="inline-flex min-h-11 items-center underline" to="/gallery">Client gallery</Link><Link className="inline-flex min-h-11 items-center underline" to={`/work/${projects[(menuImage + 2) % projects.length].slug}`} onClick={() => menu.current?.close()}>Surprise me ↗</Link></div>
+              <div className={`mt-5 flex flex-wrap gap-x-5 gap-y-2 ${mono}`}><button className="min-h-11 underline" onClick={replay}>{opening.replay}</button><Link className="inline-flex min-h-11 items-center underline" to="/gallery">Client gallery</Link><Link className="inline-flex min-h-11 items-center underline" to={`/work/${projects[(menuImage + 2) % projects.length].slug}`} onClick={() => menu.current?.close()}>Surprise me ↗</Link></div>
             </div><img src={projects[menuImage % projects.length].image} alt="" className="hidden h-full max-h-[58vh] w-full bg-[#dbd0fa] object-cover lg:block" />
           </div>
         </div>
@@ -409,4 +410,4 @@ const router = createBrowserRouter([
   { path: '/admin-preview', Component: Admin }, { path: '*', Component: Missing },
 ])
 
-export default function App() { return <RouterProvider router={router} /> }
+export default function App() { return <><RouterProvider router={router} /><SoundControl /></> }

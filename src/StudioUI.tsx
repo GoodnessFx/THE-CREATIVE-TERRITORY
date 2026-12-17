@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
+import { soundtrack } from './content/studio'
 
 export const tag = 'font-mono text-sm font-medium uppercase tracking-[.12em]'
 export const shell = 'mx-auto max-w-[1520px] px-5 sm:px-10 lg:px-13'
 export const button = `inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-ink/35 px-5 text-center transition hover:border-ink hover:bg-ink hover:text-bone active:scale-97 ${tag}`
 export const darkButton = `inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-ink bg-ink px-5 text-center text-bone transition hover:bg-violet hover:text-ink active:scale-97 ${tag}`
-export const input = 'min-h-11 w-full rounded-none border border-ink/35 bg-white px-3 py-2 text-ink'
+export const input = 'min-h-11 w-full min-w-0 max-w-full rounded-none border border-ink/35 bg-white px-3 py-2 text-ink'
 
 export function ArrowUp() { return <span aria-hidden="true">↗</span> }
 export function SceneHeading({ n, tagLine, title, copy }: { n: string; tagLine: string; title: string; copy?: string }) {
@@ -43,4 +44,90 @@ export function downloadText(text: string, name: string) {
   const url = URL.createObjectURL(new Blob([text], { type: 'text/plain' }))
   const anchor = document.createElement('a'); anchor.href = url; anchor.download = name; anchor.click()
   window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+
+export function SoundControl() {
+  const audioRef = useRef<HTMLAudioElement>(null)
+  const [muted, setMuted] = useState(false)
+  const [volume, setVolume] = useState(0.6)
+  const [playing, setPlaying] = useState(false)
+  const [expanded, setExpanded] = useState(false)
+
+  useEffect(() => {
+    const audio = audioRef.current
+    if (!audio) return
+    audio.volume = volume
+    audio.muted = muted
+
+    const tryPlay = () => {
+      audio.play().then(() => setPlaying(true)).catch(() => setPlaying(false))
+    }
+    tryPlay()
+
+    const unlock = () => {
+      if (audio.paused && !muted) tryPlay()
+      window.removeEventListener('pointerdown', unlock)
+      window.removeEventListener('keydown', unlock)
+      window.removeEventListener('touchstart', unlock)
+    }
+    window.addEventListener('pointerdown', unlock, { passive: true })
+    window.addEventListener('keydown', unlock, { passive: true })
+    window.addEventListener('touchstart', unlock, { passive: true })
+    return () => {
+      window.removeEventListener('pointerdown', unlock)
+      window.removeEventListener('keydown', unlock)
+      window.removeEventListener('touchstart', unlock)
+    }
+  }, [])
+
+  useEffect(() => {
+    const audio = audioRef.current
+    if (!audio) return
+    audio.volume = volume
+    audio.muted = muted || volume === 0
+  }, [volume, muted])
+
+  const toggleMute = () => {
+    const audio = audioRef.current
+    if (!audio) return
+    if (audio.paused) {
+      setMuted(false)
+      if (volume === 0) setVolume(0.5)
+      audio.muted = false
+      audio.play().then(() => setPlaying(true)).catch(() => {})
+      return
+    }
+    setMuted(m => !m)
+  }
+
+  const active = playing && !muted && volume > 0
+  return (
+    <div className="fixed bottom-4 left-4 z-35 flex items-center gap-1.5 rounded-full border border-ink/25 bg-bone/90 p-1 text-ink shadow-lg backdrop-blur-md sm:bottom-7 sm:left-8">
+      <audio ref={audioRef} src={soundtrack.src} loop preload="auto" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
+      <button type="button" onClick={toggleMute} aria-label={active ? 'Mute soundtrack' : 'Unmute soundtrack'} aria-pressed={!active} className="flex min-h-9 items-center gap-2 rounded-full bg-ink px-3 text-bone transition-colors hover:bg-violet hover:text-ink active:scale-97">
+        <span aria-hidden="true" className="flex h-3.5 items-end gap-[2px]">
+          {[0, 1, 2].map(i => (
+            <span key={i} className={`w-[2px] origin-bottom rounded-full bg-current ${active ? 'h-full motion-safe:animate-[eq_.75s_ease-in-out_infinite]' : 'h-1.5 opacity-60'}`} style={active ? { animationDelay: `${i * 0.18}s` } : undefined} />
+          ))}
+        </span>
+        <span className="font-mono text-xs uppercase tracking-[0.12em]">{active ? 'Sound' : 'Muted'}</span>
+      </button>
+      <button type="button" onClick={() => setExpanded(e => !e)} aria-expanded={expanded} aria-label="Adjust volume" className="grid size-9 place-items-center rounded-full text-xs font-mono hover:bg-ink/10 active:scale-97">
+        {expanded ? '−' : `${Math.round((muted ? 0 : volume) * 100)}%`}
+      </button>
+      {expanded && (
+        <div className="flex items-center gap-2 pr-2.5 pl-1">
+          <input type="range" min={0} max={100} value={muted ? 0 : Math.round(volume * 100)} aria-label="Soundtrack volume" onChange={e => {
+            const v = Number(e.target.value) / 100
+            setVolume(v)
+            setMuted(v === 0)
+            if (v > 0 && audioRef.current?.paused) audioRef.current.play().then(() => setPlaying(true)).catch(() => {})
+          }} className="h-1.5 w-20 cursor-pointer accent-[#8b6cff] sm:w-24" />
+          <a href={soundtrack.spotify} target="_blank" rel="noreferrer" title={`${soundtrack.title} — ${soundtrack.artist} on Spotify`} aria-label={`Open ${soundtrack.title} on Spotify`} className="hidden font-mono text-[11px] uppercase tracking-[0.1em] underline hover:text-[#5134b6] sm:inline">
+            {soundtrack.title} ↗
+          </a>
+        </div>
+      )}
+    </div>
+  )
 }

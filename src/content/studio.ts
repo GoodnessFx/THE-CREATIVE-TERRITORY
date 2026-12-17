@@ -42,6 +42,13 @@ export const steps = [
 
 // No published rates have been supplied. Do not substitute speculative prices.
 export const publishedRates: Record<string, number> = {}
+export const soundtrack = {
+  title: 'Asibe Happy',
+  artist: 'Trinix Remix, Onset Music Group',
+  src: '/media/asibe-happy.mp3',
+  spotify: 'https://open.spotify.com/track/7pxyrmw6xrmjRCxMSgGhLK?si=f6414e5526c04d14',
+}
+
 export const contact = {
   email: 'thecreativeterritory@gmail.com',
   whatsapp: '', // Add studio WhatsApp number in international format without + (e.g. '2348012345678') when ready

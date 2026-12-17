@@ -17,7 +17,7 @@ function Reel() {
   const [broken, setBroken] = useState(false)
   return <section id="showreel" className={`${shell} ${rhythm}`}>
     <SceneHeading n="02" tagLine="The moving image" title="Press play." copy="A short motion study in light and color. Studio showreel footage has not been supplied." />
-    <div className="relative isolate grid min-h-72 place-items-center overflow-hidden bg-ink sm:aspect-video">
+    <div className="relative isolate grid aspect-[4/3] place-items-center overflow-hidden bg-ink sm:aspect-video">
       <Shot src={media.reels[0]} className="absolute inset-0 -z-10 size-full object-cover" />
       <motion.div initial={false} whileInView={{ scaleY: 1 }} className="pointer-events-none absolute inset-x-0 top-0 h-[8%] origin-top scale-y-0 bg-ink transition-transform" />
       <motion.div initial={false} whileInView={{ scaleY: 1 }} className="pointer-events-none absolute inset-x-0 bottom-0 h-[8%] origin-bottom scale-y-0 bg-ink transition-transform" />
@@ -42,8 +42,8 @@ function Manifesto() {
   }, [reduce])
   return <section ref={box} id="manifesto" className="min-h-[110svh] bg-[#eae1fc] px-5 py-20 sm:px-10">
     <div className="sticky top-[23svh] mx-auto max-w-[1050px] text-center"><p className={`${tag} mb-8 text-[#5134b6]`}>Scene 03 / A way of seeing</p>
-      <h2 className="font-display text-[clamp(2.35rem,8.7vw,9rem)] uppercase leading-[1.04]">
-        {['We', 'make', 'images', 'that', 'feel', 'like', 'something.'].map((word, i) => <span key={word}><span data-word>{word}</span>{(i === 2 || i === 5) && <span data-pill className="mx-2 inline-block h-[.52em] w-[clamp(45px,10vw,140px)] overflow-hidden rounded-full align-[.06em]"><Shot src={media.reels[i === 2 ? 0 : 1]} className="size-full object-cover" /></span>}{' '}</span>)}
+      <h2 className="font-display text-[clamp(2.1rem,8.7vw,9rem)] uppercase leading-[1.04]">
+        {['We', 'make', 'images', 'that', 'feel', 'like', 'something.'].map((word, i) => <span key={word}><span data-word>{word}</span>{(i === 2 || i === 5) && <span data-pill className="mx-1.5 inline-block h-[.52em] w-[clamp(36px,9vw,140px)] overflow-hidden rounded-full align-[.06em] sm:mx-2"><Shot src={media.reels[i === 2 ? 0 : 1]} className="size-full object-cover" /></span>}{' '}</span>)}
       </h2>
     </div>
   </section>
@@ -70,9 +70,9 @@ function Territories() {
   }, [reduce])
   return <section ref={area} id="territories" className={`${shell} scroll-mt-0 pt-20 pb-16 sm:pt-25`}>
     <SceneHeading n="04" tagLine="Six ways to tell a story" title="The territories." copy="From intimate portraits to full-scale productions. Choose your frame." />
-    <div ref={row} onScroll={e => { const el = e.currentTarget; if (el.scrollLeft || index) setIndex(Math.min(projects.length - 1, Math.round(el.scrollLeft / ((el.firstElementChild?.firstElementChild?.clientWidth ?? 1) + 16)))) }} className="overflow-x-auto overscroll-x-contain pb-4 [scrollbar-color:#8b6cff_transparent] min-[900px]:pointer-fine:motion-safe:overflow-hidden" tabIndex={0} aria-label="Territories, horizontal list">
+    <div ref={row} onScroll={e => { const el = e.currentTarget; if (el.scrollLeft || index) setIndex(Math.min(projects.length - 1, Math.round(el.scrollLeft / ((el.firstElementChild?.firstElementChild?.clientWidth ?? 1) + 16)))) }} className="snap-x snap-mandatory overflow-x-auto overscroll-x-contain pb-4 [scrollbar-color:#8b6cff_transparent] min-[900px]:pointer-fine:motion-safe:overflow-hidden" tabIndex={0} aria-label="Territories, horizontal list">
       <div data-track className="flex w-max gap-4">
-        {projects.map((p, i) => <Link key={p.slug} to={`/work/${p.slug}`} onFocus={() => setIndex(i)} onMouseEnter={() => setIndex(i)} className="group relative block w-[min(75vw,350px)] shrink-0 overflow-hidden">
+        {projects.map((p, i) => <Link key={p.slug} to={`/work/${p.slug}`} onFocus={() => setIndex(i)} onMouseEnter={() => setIndex(i)} className="group relative block w-[min(78vw,350px)] shrink-0 snap-start overflow-hidden sm:w-[min(46vw,350px)]">
           <div className="aspect-[4/4.2] overflow-hidden bg-[#ded3f4]"><Shot src={p.image} alt={`${p.name} concept`} className={`size-full object-cover transition duration-700 group-hover:scale-105 ${index === i ? '' : 'grayscale group-focus:grayscale-0'}`} /></div>
           <div className="flex min-h-14 items-center justify-between gap-3 border-b border-ink/25"><span className={tag}>{p.number} / {p.name}</span><ArrowUp /></div>
         </Link>)}
@@ -92,7 +92,7 @@ function Films() {
   }, [hovered])
   return <section id="films" className={`bg-white ${rhythm}`}><div className={shell}>
     <SceneHeading n="05" tagLine="The poster wall" title="Featured films." copy="Selected visual treatments from @thecreativeterritory. Tap any frame to explore." />
-    <div className="grid gap-5 md:grid-cols-3">{[projects[3], projects[1], projects[5]].map(p => <Link key={p.slug} to={`/work/${p.slug}`} className="group relative isolate block aspect-[4/5] overflow-hidden bg-ink text-bone transition-transform duration-500 motion-safe:hover:[transform:perspective(1000px)_rotateX(4deg)_rotateY(-5deg)]" onPointerEnter={e => { if (!reduce && e.pointerType === 'mouse') setHovered(p.slug) }} onPointerLeave={() => setHovered('')}>
+    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{[projects[3], projects[1], projects[5]].map(p => <Link key={p.slug} to={`/work/${p.slug}`} className="group relative isolate block aspect-[4/5] overflow-hidden bg-ink text-bone transition-transform duration-500 motion-safe:hover:[transform:perspective(1000px)_rotateX(4deg)_rotateY(-5deg)]" onPointerEnter={e => { if (!reduce && e.pointerType === 'mouse') setHovered(p.slug) }} onPointerLeave={() => setHovered('')}>
       <Shot src={p.image} className="absolute inset-0 -z-20 size-full object-cover" />
       {hovered === p.slug && <div className="absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_top_right,#eee6ff88,transparent_60%)] motion-safe:animate-[reveal_.65s_.2s_both]" />}
       <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-ink/10 to-transparent" />
@@ -111,7 +111,7 @@ function Darkroom() {
   useEffect(() => () => window.clearTimeout(timer.current), [])
   return <motion.section id="darkroom" initial={false} whileInView={{ backgroundColor: '#390c15' }} transition={{ duration: reduce ? 0 : .8 }} className={`bg-[#1a0b10] text-bone ${rhythm}`} onViewportEnter={() => setStarted(true)}>
     <div className={shell}><SceneHeading n="06" tagLine="Safelight on" title="The darkroom." copy="Pass the cursor over a print, press and hold, or use the keyboard to develop it." />
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-6">{[projects[0], projects[2], projects[4]].map(p => <button key={p.slug} aria-label={`Develop ${p.name} print`} aria-pressed={developed.includes(p.slug)} onPointerEnter={e => { if(e.pointerType==='mouse') reveal(p.slug) }} onPointerDown={() => { timer.current = window.setTimeout(() => reveal(p.slug), 330) }} onPointerUp={() => window.clearTimeout(timer.current)} onPointerCancel={() => window.clearTimeout(timer.current)} onClick={e => { if (e.detail === 0) reveal(p.slug) }} className="group relative isolate aspect-[4/5] overflow-hidden border border-white/25 bg-ink text-left active:scale-97">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-6">{[projects[0], projects[2], projects[4]].map(p => <button key={p.slug} aria-label={`Develop ${p.name} print`} aria-pressed={developed.includes(p.slug)} onPointerEnter={e => { if(e.pointerType==='mouse') reveal(p.slug) }} onPointerDown={() => { timer.current = window.setTimeout(() => reveal(p.slug), 330) }} onPointerUp={() => window.clearTimeout(timer.current)} onPointerCancel={() => window.clearTimeout(timer.current)} onClick={e => { if (e.detail === 0) reveal(p.slug) }} className="group relative isolate aspect-[4/5] overflow-hidden border border-white/25 bg-ink text-left last:col-span-2 last:aspect-[16/10] active:scale-97 sm:last:col-span-1 sm:last:aspect-[4/5]">
         <Shot src={p.image} className={`absolute inset-0 -z-10 size-full object-cover transition-opacity duration-[1700ms] ${developed.includes(p.slug) ? 'opacity-100' : 'opacity-0'}`} />
         <span className={`${tag} absolute inset-x-0 bottom-0 bg-ink/85 p-3`}>{developed.includes(p.slug) ? p.name : `Print ${p.number}`}</span>
         {!developed.includes(p.slug) && <span aria-hidden="true" className="absolute inset-0 grid place-items-center text-2xl text-[#f4a7a4]">+</span>}
@@ -248,7 +248,7 @@ function Credits() {
   const reduce = useReducedMotion()
   return <footer id="credits" className="scroll-mt-20 bg-bone pt-20 pb-26 sm:pt-30"><div className={shell}>
     <div className={`${tag} flex justify-between border-t border-ink/25 pt-4`}><span>Scene 14 / End credits</span><span>Lagos, NG</span></div>
-    <motion.h2 initial={reduce ? false : { y:28, opacity:0 }} whileInView={{ y:0, opacity:1 }} viewport={{ once:true }} className="my-12 bg-cover bg-center bg-clip-text text-center font-display text-[clamp(4rem,17.5vw,18.5rem)] leading-[.92] tracking-tight text-transparent" style={{ backgroundColor:'#39216e', backgroundImage:`url(${media.reels[1]})` }}>LET’S ROLL.</motion.h2>
+    <motion.h2 initial={reduce ? false : { y:28, opacity:0 }} whileInView={{ y:0, opacity:1 }} viewport={{ once:true }} className="my-12 bg-cover bg-center bg-clip-text text-center font-display text-[clamp(3.2rem,17.5vw,18.5rem)] leading-[.92] tracking-tight text-transparent" style={{ backgroundColor:'#39216e', backgroundImage:`url(${media.reels[1]})` }}>LET’S ROLL.</motion.h2>
     <div className="grid gap-6 border-y border-ink/25 py-7 sm:grid-cols-3">
       <p className={tag}>Directed by Adex<br /><span className="mt-2 block normal-case">The Creative Territory</span><a className="mt-2 inline-block normal-case underline hover:text-[#5134b6]" href={`mailto:${contact.email}`}>{contact.email}</a></p>
       <div className="flex flex-col items-start">
