@@ -36,14 +36,24 @@ function Manifesto() {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ scrollTrigger: { trigger: box.current, start: 'top 70%', end: 'bottom 80%', scrub: true } })
       tl.fromTo('[data-word]', { opacity: .24 }, { opacity: 1, stagger: .12, ease: 'none' }, 0)
-      tl.fromTo('[data-pill]', { width: 0, opacity: 0 }, { width: 'clamp(45px,10vw,140px)', opacity: 1, stagger: .5 }, .15)
+      tl.fromTo('[data-pill]', { width: 0, opacity: 0 }, { width: 'clamp(44px,11vw,140px)', opacity: 1, stagger: .5 }, .15)
     }, box)
     return () => ctx.revert()
   }, [reduce])
   return <section ref={box} id="manifesto" className="min-h-[110svh] bg-[#eae1fc] px-5 py-20 sm:px-10">
-    <div className="sticky top-[23svh] mx-auto max-w-[1050px] text-center"><p className={`${tag} mb-8 text-[#5134b6]`}>Scene 03 / A way of seeing</p>
-      <h2 className="font-display text-[clamp(2.1rem,8.7vw,9rem)] uppercase leading-[1.04]">
-        {['We', 'make', 'images', 'that', 'feel', 'like', 'something.'].map((word, i) => <span key={word}><span data-word>{word}</span>{(i === 2 || i === 5) && <span data-pill className="mx-1.5 inline-block h-[.52em] w-[clamp(36px,9vw,140px)] overflow-hidden rounded-full align-[.06em] sm:mx-2"><Shot src={media.reels[i === 2 ? 0 : 1]} className="size-full object-cover" /></span>}{' '}</span>)}
+    <div className="sticky top-[28svh] mx-auto max-w-[1080px] text-center sm:top-[23svh]"><p className={`${tag} mb-6 text-[#5134b6] sm:mb-8`}>Scene 03 / A way of seeing</p>
+      <h2 className="font-display text-[clamp(2.55rem,11vw,8.5rem)] uppercase leading-[1.04]">
+        <span className="block">
+          {['We', 'make', 'images'].map(w => <span key={w}><span data-word>{w}</span>{' '}</span>)}
+        </span>
+        <span className="block">
+          <span data-pill className="mr-2 inline-block h-[.52em] w-[clamp(44px,11vw,140px)] overflow-hidden rounded-full align-[.06em] sm:mr-3"><Shot src={media.reels[0]} className="size-full object-cover" /></span>
+          {['that', 'feel', 'like'].map(w => <span key={w}><span data-word>{w}</span>{' '}</span>)}
+        </span>
+        <span className="block">
+          <span data-pill className="mr-2 inline-block h-[.52em] w-[clamp(44px,11vw,140px)] overflow-hidden rounded-full align-[.06em] sm:mr-3"><Shot src={media.reels[1]} className="size-full object-cover" /></span>
+          <span data-word>something.</span>
+        </span>
       </h2>
     </div>
   </section>
